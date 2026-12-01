@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus sentimentos por você</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #42264d 0%, #24132e 55%, #120a19 100%);
+  color: #eadbb8;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 24px 12px;
+}
+
+/* FUNDO */
+
+.ambiente {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background:
+    radial-gradient(circle at 10% 20%, #c4a16c 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, #c4a16c 1px, transparent 2px);
+  background-size: 90px 100px;
+}
+
+h1 {
+  font-size: clamp(18px, 4vw, 26px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  text-align: center;
+  color: #d8bd91;
+  margin: 0 0 28px;
+}
+
+/* LIVRO */
+
+.livro-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1800px;
+}
+
+.livro {
+  width: min(88vw, 440px);
+  height: min(67vh, 590px);
+  min-height: 410px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* PÁGINA PRINCIPAL */
+
+.pagina {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(103, 70, 36, .16),
+      transparent 9%,
+      transparent 90%,
+      rgba(103, 70, 36, .10)),
+    linear-gradient(135deg, #f6ebcb, #e8d6aa);
+  border-radius: 3px 9px 9px 3px;
+  box-shadow:
+    5px 6px 12px rgba(0,0,0,.35),
+    inset 5px 0 9px rgba(90,60,30,.10),
+    inset -3px 0 8px rgba(90,60,30,.12);
+  overflow: hidden;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(125, 91, 49, .24);
+  pointer-events: none;
+}
+
+.pagina-conteudo {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 35px 27px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #493524;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  font-size: clamp(15px, 3.5vw, 19px);
+  line-height: 1.75;
+}
+
+/* DETALHES DO PAPEL */
+
+.numero-decorativo {
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(89, 62, 38, .48);
+  z-index: 3;
+}
+
+/* CAPAS */
+
+.capa {
+  position: absolute;
+  inset: -5px;
+  border-radius: 4px 12px 12px 4px;
+  background:
+    linear-gradient(110deg, #170b20, #382044 48%, #28132f);
+  border: 3px solid #a88a56;
+  box-shadow:
+    0 14px 35px rgba(0,0,0,.5),
+    inset 0 0 0 5px rgba(184,148,91,.15),
+    inset 0 0 20px rgba(0,0,0,.4);
+  overflow: hidden;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.capa::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #b99a65;
+  border-radius: 3px;
+}
+
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 23px;
+  border: 1px solid rgba(185,154,101,.4);
+}
+
+.capa-conteudo {
+  position: absolute;
+  inset: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.titulo-capa {
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.5;
+  color: #e0c99e;
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #100916;
+}
+
+.subtitulo-capa {
+  color: #bba078;
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-top: 25px;
+}
+
+/* DECORAÇÃO BOTÂNICA */
+
+.botanica {
+  position: absolute;
+  width: 125px;
+  height: 145px;
+  opacity: .82;
+  z-index: 1;
+}
+
+.botanica svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.botanica path,
+.botanica ellipse,
+.botanica circle {
+  stroke: #bd9c65;
+  fill: none;
+  stroke-width: 1.4;
+}
+
+.botanica .folha {
+  fill: rgba(166,135,85,.20);
+}
+
+.botanica .rosa {
+  fill: rgba(172,111,119,.28);
+  stroke: #c39a86;
+}
+
+.botanica.topo-esquerdo {
+  top: 8px;
+  left: 7px;
+}
+
+.botanica.topo-direito {
+  top: 8px;
+  right: 7px;
+  transform: scaleX(-1);
+}
+
+.botanica.baixo-esquerdo {
+  bottom: 8px;
+  left: 7px;
+  transform: scaleY(-1);
+}
+
+.botanica.baixo-direito {
+  bottom: 8px;
+  right: 7px;
+  transform: scale(-1);
+}
+
+.decoracao-central {
+  font-size: 34px;
+  color: #bd9c65;
+  margin-bottom: 24px;
+}
+
+/* CONTRACAPA */
+
+.contracapa {
+  background: linear-gradient(120deg, #211029, #402447, #25132e);
+  color: #e4cda6;
+}
+
+.contracapa .pagina-conteudo {
+  color: #e4cda6;
+  font-size: clamp(15px, 3.5vw, 19px);
+  line-height: 1.8;
+  padding: 40px 28px;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contracapa .pagina-conteudo::first-letter {
+  color: #d6b27b;
+}
+
+.data-final {
+  margin-top: 15px;
+  letter-spacing: 5px;
+  color: #c4a16d;
+}
+
+/* FOLHA ANIMADA */
+
+.folha-animada {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  border-radius: 3px 9px 9px 3px;
+  pointer-events: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: linear-gradient(110deg, #f5e8c6, #e9d7ad);
+  border-radius: 3px 9px 9px 3px;
+  box-shadow: inset 0 0 15px rgba(100,70,30,.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  color: #493524;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: clamp(14px, 3.4vw, 18px);
+}
+
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(125,91,49,.24);
+}
+
+.face.verso {
+  transform: rotateY(180deg);
+}
+
+@keyframes virarFrente {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes virarTras {
+  0% { transform: rotateY(-180deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+.folha-animada.frente {
+  animation: virarFrente .85s cubic-bezier(.45,.05,.35,1) forwards;
+}
+
+.folha-animada.tras {
+  transform: rotateY(-180deg);
+  animation: virarTras .85s cubic-bezier(.45,.05,.35,1) forwards;
+}
+
+/* CONTROLES */
+
+.controles {
+  width: min(88vw, 440px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.controles button {
+  background: rgba(192,158,108,.09);
+  border: 1px solid #a88a56;
+  color: #dfc69b;
+  font-family: inherit;
+  font-size: 27px;
+  width: 57px;
+  height: 48px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.controles button:active {
+  background: rgba(192,158,108,.3);
+  transform: scale(.94);
+}
+
+.controles button:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.contador {
+  color: #d3bb91;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.legenda {
+  text-align: center;
+  color: rgba(222,199,161,.5);
+  font-size: 12px;
+  margin-top: 17px;
+  letter-spacing: 1px;
+}
+
+@media(max-height:650px) {
+  .livro {
+    height: 65vh;
+    min-height: 350px;
+  }
+
+  h1 {
+    margin-bottom: 15px;
+  }
+}
+
+@media(max-width:380px) {
+  .pagina-conteudo {
+    padding: 28px 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambiente"></div>
+
+<h1>MEUS SENTIMENTOS POR VOCÊ</h1>
+
+<div class="livro-area">
+  <div class="livro" id="livro">
+
+    <div class="pagina" id="pagina">
+      <div class="pagina-conteudo" id="conteudo"></div>
+      <div class="numero-decorativo" id="numeroDecorativo"></div>
+    </div>
+
+    <div class="folha-animada" id="folhaAnimada">
+      <div class="face frente" id="faceFrente"></div>
+      <div class="face verso" id="faceVerso"></div>
+    </div>
+
+    <div class="capa" id="capa">
+      <div class="botanica topo-esquerdo"></div>
+      <div class="botanica topo-direito"></div>
+      <div class="botanica baixo-esquerdo"></div>
+      <div class="botanica baixo-direito"></div>
+
+      <div class="capa-conteudo">
+        <div class="decoracao-central">❧</div>
+        <div class="titulo-capa">
+          Meus sentimentos<br>
+          por você
+        </div>
+        <div class="subtitulo-capa">19 · 04 · 23</div>
+        <div class="decoracao-central" style="margin-top:25px">❧</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="controles">
+  <button id="voltar" aria-label="Voltar página">‹</button>
+  <div class="contador" id="contador">0/12</div>
+  <button id="avancar" aria-label="Avançar página">›</button>
+</div>
+
+<div class="legenda">TOQUE NAS SETAS PARA FOLHEAR</div>
+
+<script>
+
+/* CONTEÚDO DO LIVRO */
+
+const paginas = [
+
+`Aladdin 45:20
+
+
+
+
+
+                             
+
+
+
+
+
+Bridgerton Temp1 Ep8
+                                      00:55:19`,
+
+`Você é a minha gravidade.
+Nada no meu mundo funciona
+se vc não estiver nele`,
+
+`Passei grande parte da minha escondendo quem eu sou por medo, guardando meu coração. Eu o guardei tão bem que me comportei como se não tivesse um. Mesmo agora. É uma coisa surrada, devorada por vermes e escabrosa. Mas é seu.`,
+
+`Pode partir meu coração. Mil vezes, se desejar. Sempre foi seu para machucar como quiser... Amarei você até meu último suspiro. Cada batida do meu coração é sua.`,
+
+`Meus pensamentos são estrelas que eu não consigo arrumar em constelações...Mas eu me apaixonei do jeito que a gente adormece: aos poucos e, de repente, de uma vez só`,
+
+`Existem vários tipos de flores neste mundo: violetas, orquídeas, rosas. Mas tem uma especial que só existe no meu mundo, que dói plantada apenas no meu jardim. É a flor mais bela que existe, é a única por ser encantadora e cheirosa... E simplesmente ser você, o amor da minha vida`,
+
+`Para mim bastas que tu existas em algum lugar, e não perderei a vontade de viver`,
+
+`Eu não preciso
+que você me prometa para sempre.
+
+
+Só quero acordar
+e continuar sendo alguém
+que você escolhe
+
+
+Quero teu carinho
+quando o dia não tiver nada de especial,
+teu abraço quando eu não souber
+explicar o que sinto.
+
+Porque amar você
+não me faz querer uma vida perfeita.
+
+Faz eu querer está mesma vida,
+
+Com todos os dias difíceis;
+
+Desde que, no fim deles, eu ainda encontre você.`,
+
+`Eu te reconheceria na completa escuridão. Se vc fosse muda e eu surdo.
+
+Eu te reconheceria em outras vidas, em outros tempos, em outros corpos, e eu te amaria em cada um deles.
+
+Até que a última estrela queimasse no esquecimento.`,
+
+`Entre os 7 mares, as bilhões de pessoas, entre cada esquina, cada lugar, eu apenas te procuro. Por que é apenas você que eu quero traçando o meu destino. Você e mais ninguém.
+       
+Então por favor, me escolha, assim como eu te escolhi em todas as minhas vidas.
+       
+
+E se caso essa seja a minha primeira vida, então te darei ela por completa e estarei ligado a você por todas as outras possíveis.`,
+
+`Entre Bulhões de almas, nossos caminhos se entrelaçaram como se sempre soubessem para onde ir. Que sorte absurda, improvável, milagrosa a minha: num mundo tão vasto, te encontrei. E mais sorte ainda: ao te encontrar, reconheci que tudo que vivi antes era apenas preparação para compreender o que significa ser verdadeiramente feliz.`,
+
+`Eu não quero te amar
+só nos dias bonitos.
+
+
+Quero você quando o mundo estiver pesado demais,
+quando teu sorriso faltar
+e até quando você esquecer
+o quanto é incrível.
+
+Quero conhecer teus medos,
+teus silêncios,
+as partes que você esconde
+por achar difíceis de Amar.
+
+E ficar.
+
+
+Porque eu não me apaixonei
+pela melhor versão de você.
+
+Eu me apaixonei pela ideia
+de conhecer todas elas
+
+
+E continuar escolhendo você em cada uma.`
+];
+
+/* ELEMENTOS */
+
+const pagina = document.getElementById("pagina");
+const conteudo = document.getElementById("conteudo");
+const contador = document.getElementById("contador");
+const folha = document.getElementById("folhaAnimada");
+const faceFrente = document.getElementById("faceFrente");
+const faceVerso = document.getElementById("faceVerso");
+const capa = document.getElementById("capa");
+
+const voltar = document.getElementById("voltar");
+const avancar = document.getElementById("avancar");
+
+let atual = -1;
+let animando = false;
+
+const total = paginas.length;
+
+/* CONTRACAPA */
+
+const textoContracapa = `
+Quero ser o lugar favorito do seu coração quando precisar escapar deste mundo de amor em extinção.
+
+
+Quero ver o seu sorriso e saber da sua vida todo santo dia.
+Até chegar o momento em que todos os seus dias sejam inteiramente ao meu lado.
+
+
+19.04.23.
+`;
+
+/* SOM DE PAPEL */
+
+let audioContext;
+
+function somPagina() {
+  try {
+    audioContext = audioContext || new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const duracao = .23;
+    const tamanho = audioContext.sampleRate * duracao;
+
+    const buffer = audioContext.createBuffer(
+      1,
+      tamanho,
+      audioContext.sampleRate
+    );
+
+    const dados = buffer.getChannelData(0);
+
+    for (let i = 0; i < tamanho; i++) {
+      dados[i] = (Math.random() * 2 - 1) *
+        Math.pow(1 - i / tamanho, 2);
+    }
+
+    const fonte = audioContext.createBufferSource();
+    const filtro = audioContext.createBiquadFilter();
+    const volume = audioContext.createGain();
+
+    fonte.buffer = buffer;
+
+    filtro.type = "lowpass";
+    filtro.frequency.value = 1600;
+
+    volume.gain.setValueAtTime(.0001, audioContext.currentTime);
+    volume.gain.exponentialRampToValueAtTime(
+      .065,
+      audioContext.currentTime + .035
+    );
+    volume.gain.exponentialRampToValueAtTime(
+      .0001,
+      audioContext.currentTime + duracao
+    );
+
+    fonte.connect(filtro);
+    filtro.connect(volume);
+    volume.connect(audioContext.destination);
+
+    fonte.start();
+    fonte.stop(audioContext.currentTime + duracao);
+
+  } catch (e) {
+    console.log("Áudio não disponível neste dispositivo.");
+  }
+}
+
+/* CONTEÚDO ATUAL */
+
+function obterConteudo(indice) {
+  if (indice === -1) {
+    return "";
+  }
+
+  if (indice === total) {
+    return textoContracapa;
+  }
+
+  return paginas[indice];
+}
+
+function atualizarVisual() {
+  const ehCapa = atual === -1;
+  const ehContracapa = atual === total;
+
+  capa.style.display = ehCapa ? "block" : "none";
+  pagina.style.display = ehCapa ? "none" : "block";
+
+  pagina.classList.toggle("contracapa", ehContracapa);
+
+  conteudo.textContent = obterConteudo(atual);
+
+  document.getElementById("numeroDecorativo").textContent =
+    ehContracapa ? "" : String(atual + 1).padStart(2, "0");
+
+  contador.textContent = ehCapa
+    ? "0/12"
+    : ehContracapa
+      ? "12/12"
+      : `${atual + 1}/${total}`;
+
+  voltar.disabled = atual === -1;
+  avancar.disabled = ehContracapa;
+}
+
+/* ANIMAÇÃO */
+
+function mudarPagina(direcao) {
+  if (animando) return;
+
+  const proxima = atual + direcao;
+
+  if (proxima < -1 || proxima > total) return;
+
+  animando = true;
+  somPagina();
+
+  if (atual === -1 && direcao === 1) {
+    capa.style.transition = "transform .85s cubic-bezier(.45,.05,.35,1)";
+    capa.style.transform = "rotateY(-180deg)";
+
+    setTimeout(() => {
+      capa.style.display = "none";
+      capa.style.transition = "";
+      capa.style.transform = "";
+      atual = proxima;
+      atualizarVisual();
+      animando = false;
+    }, 850);
+
+    return;
+  }
+
+  if (proxima === -1) {
+    atual = -1;
+    capa.style.display = "block";
+    pagina.style.display = "none";
+
+    capa.style.transform = "rotateY(-180deg)";
+    void capa.offsetWidth;
+
+    requestAnimationFrame(() => {
+      capa.style.transform = "rotateY(0deg)";
+      capa.style.transition =
+        "transform .85s cubic-bezier(.45,.05,.35,1)";
+    });
+
+    setTimeout(() => {
+      capa.style.transition = "";
+      capa.style.transform = "";
+      atualizarVisual();
+      animando = false;
+    }, 850);
+
+    return;
+  }
+
+  faceFrente.textContent = obterConteudo(atual);
+  faceVerso.textContent = obterConteudo(proxima);
+
+  folha.style.display = "block";
+  folha.className = "folha-animada " +
+    (direcao === 1 ? "frente" : "tras");
+
+  setTimeout(() => {
+    atual = proxima;
+    atualizarVisual();
+
+    folha.style.display = "none";
+    folha.className = "folha-animada";
+
+    animando = false;
+  }, 850);
+}
+
+/* BOTÕES */
+
+avancar.addEventListener("click", () => {
+  mudarPagina(1);
+});
+
+voltar.addEventListener("click", () => {
+  mudarPagina(-1);
+});
+
+/* TOQUE NAS LATERAIS DO LIVRO */
+
+document.getElementById("livro").addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+
+  const retangulo = e.currentTarget.getBoundingClientRect();
+  const posicao = e.clientX - retangulo.left;
+
+  if (posicao > retangulo.width * .65) {
+    mudarPagina(1);
+  } else if (posicao < retangulo.width * .35) {
+    mudarPagina(-1);
+  }
+});
+
+/* DECORAÇÃO BOTÂNICA DAS CAPAS */
+
+const desenhoBotanico = `
+<svg viewBox="0 0 130 150" aria-hidden="true">
+  <path d="M8 140 Q45 105 35 70 Q27 35 80 8"/>
+  <path d="M30 95 Q10 85 7 65 Q28 68 30 95" class="folha"/>
+  <path d="M37 72 Q65 77 72 52 Q43 45 37 72" class="folha"/>
+  <path d="M52 45 Q30 25 42 10 Q65 20 52 45" class="folha"/>
+  <path d="M28 112 L17 105 M35 82 L49 75 M45 58 L35 48"/>
+  <path d="M80 8 Q102 22 90 43 Q69 35 80 8" class="folha"/>
+  <path d="M79 42 Q105 55 92 75 Q70 65 79 42" class="folha"/>
+  <path d="M35 70 Q55 95 82 115"/>
+  <path d="M56 92 L49 86 L58 89"/>
+  <path d="M69 103 L78 99 L72 109"/>
+  <circle cx="92" cy="91" r="8" class="rosa"/>
+  <path d="M92 83 C108 77 110 99 95 103 C80 110 75 91 87 86"/>
+  <path d="M87 86 Q90 78 97 85 Q105 91 94 97"/>
+  <path d="M91 102 Q79 112 82 123"/>
+  <path d="M82 116 Q66 107 65 122 Q77 131 82 116" class="folha"/>
+</svg>
+`;
+
+document.querySelectorAll(".botanica").forEach(el => {
+  el.innerHTML = desenhoBotanico;
+});
+
+/* INÍCIO */
+
+folha.style.display = "none";
+atualizarVisual();
+
+</script>
+
+</body>
+</html>
